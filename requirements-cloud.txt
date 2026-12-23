@@ -1,0 +1,5 @@
+# On the GPU box. Unsloth brings torch, peft and trl; Qwen3.5 needs transformers 5.
+unsloth
+unsloth_zoo
+transformers>=5
+datasets

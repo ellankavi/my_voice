@@ -1,0 +1,4 @@
+# On the Mac (Python 3.11 or newer). llama.cpp itself comes from Homebrew: brew install llama.cpp
+anthropic   # new_day.py: drafts for the day files
+openai      # talks to the local llama.cpp server
+mcp         # my_voice_mcp.py: the tool for Claude Code

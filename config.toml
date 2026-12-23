@@ -1,0 +1,36 @@
+# Settings for every script in this folder. Read with Python's built-in tomllib.
+
+instruction = "Rewrite this text in my personal writing voice. Keep the meaning, facts and length."
+
+[model]
+base = "Qwen/Qwen3.5-9B"      # trained in the cloud, runs on the Mac as a 4-bit GGUF (~6 GB)
+smoke = "Qwen/Qwen3.5-0.8B"   # tiny model for a cheap end-to-end check of the pipeline
+gguf_quant = "q4_k_m"
+
+[adapters]
+# Which pairs each adapter learns from. Train one with: ./cloud.sh run NAME ADAPTER
+general = ["pairs"]    # my hand-edited blocks in pairs/day*.md
+science = ["thesis"]   # dissertation paragraphs and Claude's version of each, data/thesis_pairs.jsonl
+
+[data]
+edited_weight = 3      # each block I edited counts this many times in training
+unchanged_weight = 1    # blocks I left as they were ("already sounds like me")
+valid_share = 0.1       # share of pairs held back for checking, never trained on
+
+[train]
+max_seq_length = 2048
+epochs = 6 # Orig 3
+learning_rate = 3e-4 # orig 1e-4
+batch_size = 4
+grad_accum = 2
+lora_rank = 32  # orig 32
+lora_alpha_factor = 1   # lora_alpha = factor * lora_rank (orig alpha 32)
+lora_dropout = 0.0
+smoke_steps = 20
+
+[pairs]
+per_day = 5
+draft_model = "claude-sonnet-5-5"   # writes the drafts in pairs/dayNN.md
+
+[check]
+model = "claude-sonnet-5-5"   # rewrite.py --claude: checks the rewrite for changed facts

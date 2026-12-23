@@ -1,0 +1,17 @@
+=== thesis-04-001
+\cref{chap03_subjectSpecificModel} described the workflow for generating subject-specific FE models from \diffMri\ scans. Besides the FE geometry, material laws that describe how soft tissues deform are needed to determine internal strains and stresses. This chapter therefore starts with the fundamentals of continuum mechanics, briefly covering kinematics, balance relations and the concepts of stress and strain needed to understand the implemented soft tissue material model. It then derives a continuum damage model for soft tissue damage. Because \cite{Gefen.2008}'s strain-based tissue damage is, to the author's knowledge, the only experimentally validated model, it was included in the material model. Finally, the details needed to implement this damage model in \lsdyna\ are given.
+
+=== thesis-04-002
+Because biological tissues undergo large deformations, soft tissue deformation was treated with the theory of finite elasticity. This section presents the basic principles needed to understand the implemented continuum-mechanical model. For a deeper treatment of the theory and related models, the reader is referred to the books on nonlinear continuum mechanics by \cite{Holzapfel.2000b,Borst.2012}, on which the following sections are based.
+
+=== thesis-04-005
+With the deformation tensor $\FF$ and the unique, invertible map $\motion$, the mathematical relationship between the configurations of $\body$ in the reference and current states is now established. The next section introduces the concepts of stress and strain, which are essential for understanding the deformed state of $\body$.
+
+=== thesis-04-009
+This section states the fundamental balance relations -- conservation of mass, momentum and energy -- that every mechanical system must satisfy at all times. The biological tissues considered here are closed systems, with no mass transported across the boundary of $\body$. Thermal effects are not considered either, so the analysis concerns a mechanically and thermally isolated closed system.
+
+=== thesis-04-023
+The implemented material model was tested on a $30\times30\times3$~\si{\cubic\milli\metre} plate with a hole of radius 5~\si{\milli\metre} at the centre of the xy-face (\cf\cref{fig:plateWithHole_boundaryCondition}). The $x=0$ face of the plate was fixed in all degrees of freedom, and the $x=30$ face was attached to a rigid block with a \texttt{tied\_nodes\_to\_surface} contact. \cref{fig:plateWithHole_cyclicBC} shows the Neumann boundary conditions applied to the rigid body along the \texttt{+}ve x-axis, and \cref{fig:plateWithHole_stressStrainResponse} plots the resulting stress-strain response of the element at ($30,30,3$). \cref{fig:plateWithHole_results} shows the stress distribution in the plate at $t=6$~\si{\second}, with the damaged elements in red.
+
+For all soft tissues, the bulk and shear moduli were assumed to be $\blkMod=10$~\si{\mega\pascal} and $\shrMod=0.8$~\si{\mega\pascal}, respectively. \cref{tab:materialParameters_noDmg,tab:materialParameters_Dmg} list the material parameters of the damage-free continuum-mechanical model and the damage parameters of the strain-time cell death and continuum damage models, respectively.
+
